@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>年末調整 記入ガイド</title>
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#1f1d1a;--sub:#6b655c;--line:#e2dcd2;--accent:#b4532a;--ok:#2f7a4d;--warn:#a5741b;--mark:#fff4c2}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1917;--card:#24221f;--ink:#efe9df;--sub:#a59d91;--line:#3a3631;--accent:#e08a5f;--ok:#6cc28f;--warn:#e0b25a;--mark:#4a4220}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.7}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.lead{color:var(--sub);margin:0 0 24px}
+.inputs{position:sticky;top:0;z-index:2;background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:16px;margin-bottom:28px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.inputs h2{font-size:1rem;margin:0 0 10px;color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+label{flex:1 1 240px;font-size:.9rem;color:var(--sub)}
+input{width:100%;font-size:1.2rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:4px}
+input:focus{outline:2px solid var(--accent);border-color:transparent}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 8px;margin-bottom:20px}
+section h2{font-size:1.15rem;margin:0 0 2px}
+.tag{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.done{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.todo{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:.95rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{width:46%;font-weight:500;color:var(--sub)}
+td.v{font-weight:700;font-variant-numeric:tabular-nums}
+td.calc{background:var(--mark)}
+.note{font-size:.88rem;color:var(--sub);margin:0 0 12px}
+.tip{border-left:4px solid var(--ok);padding:10px 14px;background:color-mix(in srgb,var(--ok) 8%,transparent);border-radius:0 10px 10px 0;margin:0 0 20px}
+small{color:var(--sub)}
+</style>
+</head>
+<body>
+<main>
+<h1>年末調整 記入ガイド</h1>
+<p class="lead">黄色の欄は、上の2つの数字を入れると自動で計算されます。空欄のままだと「—」と表示されます。</p>
+
+<div class="inputs">
+  <h2>わかったら入れる数字</h2>
+  <div class="row">
+    <label>① 令和8年の給与収入（額面・賞与込みの見込み、円）
+      <input id="salary" inputmode="numeric" placeholder="例：1100000">
+    </label>
+    <label>② チューリッヒの控除証明書の「申告額」（円）
+      <input id="zurich" inputmode="numeric" placeholder="例：36000">
+    </label>
+  </div>
+</div>
+
+<section>
+  <h2>令和9年分 扶養控除等（異動）申告書 <span class="tag done">記入済みのまま提出</span></h2>
+  <table>
+    <tr><th>A 源泉控除対象配偶者</th><td class="v">空欄</td></tr>
+    <tr><th>B 控除対象扶養親族</th><td class="v">空欄</td></tr>
+    <tr><th>C 障害者・寡婦・ひとり親・勤労学生</th><td class="v">空欄</td></tr>
+    <tr><th>住民税欄「16歳未満の扶養親族」</th><td class="v">空欄</td></tr>
+  </table>
+  <p class="note">子どもは夫の申告書に書くため、こちらには書きません。夫の方が所得が多いので、配偶者の欄も空欄です。</p>
+</section>
+
+<section>
+  <h2>令和8年分 保険料控除申告書 <span class="tag todo">②の数字が必要</span></h2>
+  <table>
+    <tr><th>アフラックの行（一般の生命保険料）</th><td class="v">二重線で消す（2025年に解約済み）</td></tr>
+    <tr><th>なないろ生命の行（介護医療保険料）</th><td class="v">二重線で消す（2025年に解約済み）</td></tr>
+    <tr><th>チューリッヒの行 (a) 欄</th><td class="v calc" data-o="zA">—</td></tr>
+    <tr><th>介護医療 (a)の金額の合計額 C</th><td class="v calc" data-o="zA">—</td></tr>
+    <tr><th>ロ（計算式Ⅰ）</th><td class="v calc" data-o="zDed">—</td></tr>
+    <tr><th>一般 A・B、①〜⑤、イ</th><td class="v">空欄</td></tr>
+    <tr><th>個人年金 D・E、⑥〜⑧、ハ</th><td class="v">空欄</td></tr>
+    <tr><th>生命保険料控除額 計（イ＋ロ＋ハ）</th><td class="v calc" data-o="zDed">—</td></tr>
+    <tr><th>地震保険料・社会保険料・小規模企業共済等</th><td class="v">空欄</td></tr>
+  </table>
+  <p class="note">介護医療保険料には新・旧の区分がないため、その欄は網掛けのままで大丈夫です。控除証明書は原本を添付します（手元にない場合は、チューリッヒのマイページか電話で再発行できます）。</p>
+</section>
+
+<section>
+  <h2>令和8年分 基・配・特・所 申告書 <span class="tag todo">①の数字が必要</span></h2>
+  <table>
+    <tr><th>(1) 給与所得：収入金額</th><td class="v calc" data-o="sal">—</td></tr>
+    <tr><th>(1) 給与所得：所得金額</th><td class="v calc" data-o="inc">—</td></tr>
+    <tr><th>(2) 給与所得以外の所得の合計額</th><td class="v">0</td></tr>
+    <tr><th>合計所得金額の見積額</th><td class="v calc" data-o="inc">—</td></tr>
+    <tr><th>判定</th><td class="v">☑「489万円以下」</td></tr>
+    <tr><th>区分Ⅰ</th><td class="v">A</td></tr>
+    <tr><th>基礎控除の額</th><td class="v">1,040,000 円</td></tr>
+    <tr><th>配偶者控除等申告書（右上）</th><td class="v">全部空欄</td></tr>
+    <tr><th>特定親族特別控除申告書</th><td class="v">全部空欄</td></tr>
+    <tr><th>所得金額調整控除申告書</th><td class="v">全部空欄（収入850万円以下のため）</td></tr>
+  </table>
+  <p class="note">所得金額は「収入 − 74万円（令和8年分の給与所得控除の最低額）」で計算します（収入210万円以下の場合）。0円を下回るときは0にします。</p>
+</section>
+
+<div class="tip">
+  <strong>夫の年末調整で得をする点</strong><br>
+  わたしの令和8年の合計所得が<strong>62万円以下</strong>（給与収入でおよそ136万円以下）なら、夫の「基・配・特・所」の配偶者控除欄にわたしを書けます。
+  <span id="spouseHint"></span><br>
+  <small>わたし本人の所得税は、基礎控除だけでほぼ0円になります。チューリッヒの控除は、主に翌年の住民税に効きます。</small>
+</div>
+</main>
+<script>
+(function(){
+  var MIN_DEDUCTION = 740000, MIN_LIMIT = 2100000, SPOUSE_LIMIT = 620000;
+  var yen = function(n){ return n.toLocaleString('ja-JP') + ' 円'; };
+  var num = function(id){
+    var raw = document.getElementById(id).value.replace(/[^0-9]/g,'');
+    return raw === '' ? null : Number(raw);
+  };
+  function careDeduction(a){
+    if (a <= 20000) return a;
+    if (a <= 40000) return Math.ceil(a/2 + 10000);
+    if (a <= 80000) return Math.ceil(a/4 + 20000);
+    return 40000;
+  }
+  function set(key, text){
+    document.querySelectorAll('[data-o="'+key+'"]').forEach(function(el){ el.textContent = text; });
+  }
+  function render(){
+    var s = num('salary'), z = num('zurich');
+    var hint = document.getElementById('spouseHint');
+    set('sal', s === null ? '—' : yen(s));
+    if (s === null) { set('inc','—'); hint.textContent=''; }
+    else if (s > MIN_LIMIT) { set('inc','国税庁の別表で確認（210万円超）'); hint.textContent=''; }
+    else {
+      var inc = Math.max(0, s - MIN_DEDUCTION);
+      set('inc', yen(inc));
+      hint.textContent = inc <= SPOUSE_LIMIT
+        ? '→ 今の数字（所得 ' + yen(inc) + '）なら対象です。'
+        : '→ 今の数字では配偶者控除は使えません（配偶者特別控除になります）。';
+    }
+    set('zA', z === null ? '—' : yen(z));
+    set('zDed', z === null ? '—' : yen(careDeduction(z)));
+  }
+  ['salary','zurich'].forEach(function(id){
+    var el = document.getElementById(id);
+    try { var v = localStorage.getItem('nencho_'+id); if (v) el.value = v; } catch(e) {}
+    el.addEventListener('input', function(){
+      try { localStorage.setItem('nencho_'+id, el.value); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
